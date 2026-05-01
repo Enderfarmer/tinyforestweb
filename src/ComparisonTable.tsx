@@ -1,0 +1,82 @@
+import { useEffect, useState } from "react";
+import fetchWeatherData, { mock } from "./api.ts";
+import { WeatherData, WeatherPoint } from "./types.ts";
+import transform from "./transform.tsx";
+import toWeatherData from "./toWeatherData.ts";
+
+export default function ComparisonTable({
+    pointA,
+    pointB,
+    isRaw,
+}: {
+    pointA: WeatherPoint;
+    pointB: WeatherPoint;
+    isRaw: boolean;
+}) {
+    let pointAData = fetchWeatherData(pointA);
+    let pointBData = fetchWeatherData(pointB);
+    const [actualPointAData, setActualPointAData] = useState<WeatherData>(mock);
+    const [actualPointBData, setActualPointBData] = useState<WeatherData>(mock);
+    const [resultingData, setResultingData] = useState<WeatherData>(mock);
+    useEffect(() => {
+        Promise.all([pointAData, pointBData]).then(([dataA, dataB]) => {
+            setActualPointAData(dataA);
+            setActualPointBData(dataB);
+            setResultingData({
+                temperature: dataA.temperature - dataB.temperature,
+                humidity: dataA.humidity - dataB.humidity,
+                co2: dataA.co2 - dataB.co2,
+                PM: 5, // TODO: dataA.PM - dataB.PM;
+                soilMoisture: dataA.soilMoisture - dataB.soilMoisture,
+                airPressure: dataA.airPressure - dataB.airPressure,
+                NOX: dataA.NOX - dataB.NOX,
+                isMock: false,
+            });
+        });
+        setInterval(() => {
+            Promise.all([pointAData, pointBData]).then(([dataA, dataB]) => {
+                setActualPointAData(dataA);
+                setActualPointBData(dataB);
+                setResultingData({
+                    temperature: Math.floor(
+                        dataA.temperature - dataB.temperature,
+                    ),
+                    humidity: Math.floor(dataA.humidity - dataB.humidity),
+                    co2: Math.floor(dataA.co2 - dataB.co2),
+                    PM: 5, // TODO: dataA.PM - dataB.PM;
+                    soilMoisture: Math.floor(
+                        dataA.soilMoisture - dataB.soilMoisture,
+                    ),
+                    airPressure: Math.floor(
+                        dataA.airPressure - dataB.airPressure,
+                    ),
+                    NOX: Math.floor(dataA.NOX - dataB.NOX),
+                    isMock: false,
+                });
+            });
+        }, 600000);
+    }, [pointA, pointB]);
+    // return <DisplayData data={resultingData} isRaw={isRaw} />;
+    return (
+        <table className="table">
+            <thead>
+                <tr>
+                    <th>Temperatur</th>
+                    <th>Luftfeuchtigkeit</th>
+                    <th>
+                        CO<sub>2</sub>
+                    </th>
+                    <th>PM (Luftverschmutzung)</th>
+                    <th>Bodenfeuchte</th>
+                    <th>Luftdruck</th>
+                    <th>NOX</th>
+                </tr>
+            </thead>
+            <tbody>
+                {transform(toWeatherData(actualPointAData), isRaw)}
+                {transform(toWeatherData(actualPointBData), isRaw)}
+                {transform(toWeatherData(resultingData), isRaw)}
+            </tbody>
+        </table>
+    );
+}
