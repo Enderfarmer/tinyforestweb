@@ -2,6 +2,7 @@ import { useState } from "react";
 import fetchWeatherData, { mock } from "./api.ts";
 import transform from "./transform.tsx";
 import { AdvancedWeatherData } from "./types.ts";
+import { CHANGE_RATE } from "./App.tsx";
 
 export default function SchoolTable({ isRaw }: { isRaw: boolean }) {
     const [isInitialized, setIsInitialized] = useState(false);
@@ -12,7 +13,7 @@ export default function SchoolTable({ isRaw }: { isRaw: boolean }) {
             fetchWeatherData("Stiftsgymnasium").then((data) => {
                 setSchoolWeatherData(data as AdvancedWeatherData);
             });
-        }, 600000);
+        }, CHANGE_RATE);
         setIsInitialized(true);
     }
     return (

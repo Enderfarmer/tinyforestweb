@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import fetchWeatherData, { mock } from "./api.ts";
 import { WeatherData, WeatherPoint } from "./types.ts";
 import DisplayData from "./DisplayData.tsx";
+import { CHANGE_RATE } from "./App.tsx";
+import toWeatherData from "./toWeatherData.ts";
 
 export default function SinglePoint({
     point,
@@ -19,7 +21,7 @@ export default function SinglePoint({
             fetchWeatherData(point).then((data) => {
                 setResultingData(data);
             });
-        }, 600000);
+        }, CHANGE_RATE);
     }, [point]);
-    return <DisplayData data={resultingData} isRaw={isRaw} />;
+    return <DisplayData data={toWeatherData(resultingData)} isRaw={isRaw} />;
 }

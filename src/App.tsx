@@ -3,6 +3,7 @@ import { WeatherPoint, weatherPoints } from "./types.ts";
 import SchoolTable from "./SchoolTable.tsx";
 import ComparisonTable from "./ComparisonTable.tsx";
 import SinglePoint from "./SinglePoint.tsx";
+export const CHANGE_RATE = 1000 * 10;
 function App() {
     const [isRaw, setIsRaw] = useState(true);
     const [aWeatherPoint, setAWeatherPoint] =

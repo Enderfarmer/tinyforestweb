@@ -3,6 +3,7 @@ import fetchWeatherData, { mock } from "./api.ts";
 import { WeatherData, WeatherPoint } from "./types.ts";
 import transform from "./transform.tsx";
 import toWeatherData from "./toWeatherData.ts";
+import { CHANGE_RATE } from "./App.tsx";
 
 export default function ComparisonTable({
     pointA,
@@ -54,7 +55,7 @@ export default function ComparisonTable({
                     isMock: false,
                 });
             });
-        }, 600000);
+        }, CHANGE_RATE);
     }, [pointA, pointB]);
     // return <DisplayData data={resultingData} isRaw={isRaw} />;
     return (
