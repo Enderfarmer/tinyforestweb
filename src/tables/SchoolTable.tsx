@@ -1,8 +1,8 @@
 import { useState } from "react";
-import fetchWeatherData, { mock } from "./api.ts";
-import transform from "./transform.tsx";
-import { AdvancedWeatherData } from "./types.ts";
-import { CHANGE_RATE } from "./App.tsx";
+import fetchWeatherData, { mock } from "../api.ts";
+import transform from "../transform.tsx";
+import { AdvancedWeatherData } from "../types.ts";
+import { CHANGE_RATE } from "../App.tsx";
 
 export default function SchoolTable({ isRaw }: { isRaw: boolean }) {
     const [isInitialized, setIsInitialized] = useState(false);

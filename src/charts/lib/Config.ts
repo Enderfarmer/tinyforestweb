@@ -1,0 +1,15 @@
+export const POINT_RADIUS = 2.5;
+export const CANVAS_HEIGHT = 600;
+export const CANVAS_WIDTH = 1100;
+export const USABLE_CANVAS_HEIGHT = CANVAS_HEIGHT - 50;
+export const HEIGHT_STEPS = 15;
+export const WIDTH_STEPS = 9;
+export const AXIS_SCALING_LINE_LENGTH = 5;
+export const MAX_TEXT_WIDTH = 40;
+export const MAX_TEXT_WITH_DATE_WIDTH = 60;
+export const MAX_TEXT_WITH_YEAR_WIDTH = 80;
+export const TEXT_HEIGHT = 20;
+export const SCALING_LINE_START = MAX_TEXT_WIDTH + 10;
+export const USABLE_CANVAS_WIDTH = CANVAS_WIDTH - 90;
+export const LONG_ARROW_LENGTH = 10;
+export const SHORT_ARROW_LENGTH = 6;

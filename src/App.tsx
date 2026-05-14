@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { WeatherPoint, weatherPoints } from "./types.ts";
-import SchoolTable from "./SchoolTable.tsx";
-import ComparisonTable from "./ComparisonTable.tsx";
-import SinglePoint from "./SinglePoint.tsx";
+import SchoolTable from "./tables/SchoolTable.tsx";
+import ComparisonTable from "./tables/ComparisonTable.tsx";
+import SinglePoint from "./tables/SinglePoint.tsx";
+import ExampleChart from "./charts/ExampleChart.tsx";
 export const CHANGE_RATE = 1000 * 10;
 function App() {
     const [isRaw, setIsRaw] = useState(true);
+    const [tableOrChart, setTableOrChart] = useState<"table" | "chart">(
+        "chart",
+    );
     const [aWeatherPoint, setAWeatherPoint] =
         useState<WeatherPoint>("Stiftsgymnasium");
     const [bWeatherPoint, setBWeatherPoint] = useState<WeatherPoint>(
@@ -24,16 +28,35 @@ function App() {
                 </div>
             </div>
             <div className="container">
-                <select
-                    id="raw-processed"
-                    value={isRaw ? "raw" : "processed"}
-                    onChange={(e) => setIsRaw(e.target.value === "raw")}
-                    className="form-control form-select m-3 w-50"
-                >
-                    <option value="raw">Rohdaten</option>
-                    <option value="processed">Bewertete Daten</option>
-                </select>
-                <SchoolTable isRaw={isRaw} />
+                <div className="d-flex">
+                    <select
+                        id="tables-charts"
+                        className="form-control form-select m-3 w-50"
+                        value={tableOrChart}
+                        onChange={(e) =>
+                            setTableOrChart(e.target.value as "table" | "chart")
+                        }
+                    >
+                        <option value="table">Tabellen</option>
+                        <option value="chart">Grafiken</option>
+                    </select>
+                    {tableOrChart === "table" && (
+                        <select
+                            id="raw-processed"
+                            value={isRaw ? "raw" : "processed"}
+                            onChange={(e) => setIsRaw(e.target.value === "raw")}
+                            className="form-control form-select m-3 w-50"
+                        >
+                            <option value="raw">Rohdaten</option>
+                            <option value="processed">Bewertete Daten</option>
+                        </select>
+                    )}
+                </div>
+                {tableOrChart === "table" ? (
+                    <SchoolTable isRaw={isRaw} />
+                ) : (
+                    <ExampleChart />
+                )}
                 <h2>
                     Vergleich zwischen zwei Punkten{" "}
                     <img
@@ -75,11 +98,13 @@ function App() {
                         ))}
                     </select>
                 </div>
-                <ComparisonTable
-                    pointA={aWeatherPoint}
-                    pointB={bWeatherPoint}
-                    isRaw={isRaw}
-                />
+                {tableOrChart === "table" && (
+                    <ComparisonTable
+                        pointA={aWeatherPoint}
+                        pointB={bWeatherPoint}
+                        isRaw={isRaw}
+                    />
+                )}
                 <h2>Einzelne Wetterstation</h2>
                 <select
                     id="point-c"
@@ -95,7 +120,9 @@ function App() {
                         </option>
                     ))}
                 </select>
-                <SinglePoint point={cWeatherPoint} isRaw={isRaw} />
+                {tableOrChart === "table" && (
+                    <SinglePoint point={cWeatherPoint} isRaw={isRaw} />
+                )}
             </div>
         </div>
     );

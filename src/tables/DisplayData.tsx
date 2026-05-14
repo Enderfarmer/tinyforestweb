@@ -1,5 +1,5 @@
-import { WeatherData } from "./types.ts";
-import transform from "./transform.tsx";
+import { WeatherData } from "../types.ts";
+import transform from "../transform.tsx";
 
 export default function DisplayData({
     data,

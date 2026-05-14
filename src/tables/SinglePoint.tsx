@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import fetchWeatherData, { mock } from "./api.ts";
-import { WeatherData, WeatherPoint } from "./types.ts";
+import fetchWeatherData, { mock } from "../api.ts";
+import { WeatherData, WeatherPoint } from "../types.ts";
 import DisplayData from "./DisplayData.tsx";
-import { CHANGE_RATE } from "./App.tsx";
-import toWeatherData from "./toWeatherData.ts";
+import { CHANGE_RATE } from "../App.tsx";
+import toWeatherData from "../toWeatherData.ts";
 
 export default function SinglePoint({
     point,
