@@ -1,6 +1,7 @@
 import { DataParam, ParamTimeline, Unit } from "../../types.ts";
 import Axis from "./Axis.ts";
 import ChartedPoint from "./ChartedPoint.ts";
+import Settings from "./Settings.ts";
 
 export default class Chart {
     public ctx: CanvasRenderingContext2D;
@@ -14,6 +15,7 @@ export default class Chart {
         dataList: ParamTimeline,
         ctx: CanvasRenderingContext2D,
         unit: Unit,
+        isRaw: boolean = false,
     ) {
         this.ctx = ctx;
         this.propToChart = propToChart;
@@ -45,7 +47,16 @@ export default class Chart {
                     maxTime = entry.time;
                 }
                 points.push(
-                    new ChartedPoint(entry?.value, new Date(entry?.time), this),
+                    new ChartedPoint(
+                        entry?.value,
+                        new Date(entry?.time),
+                        this,
+                        new Settings(
+                            ctx.canvas.height,
+                            ctx.canvas.width,
+                            isRaw,
+                        ),
+                    ),
                 );
             } else {
                 throw new Error("Can't chart non-numeric data!");
@@ -54,12 +65,25 @@ export default class Chart {
         minTime -= 60;
         minYValue = Math.floor(minYValue);
         points.sort((a, b) => a.date.getTime() - b.date.getTime());
-        this.yAxis = new Axis(minYValue, maxYValue, false, unit);
-        this.xAxis = new Axis(minTime, maxTime, true, unit);
+        this.yAxis = new Axis(
+            minYValue,
+            maxYValue,
+            false,
+            unit,
+            new Settings(ctx.canvas.height, ctx.canvas.width, isRaw),
+        );
+        this.xAxis = new Axis(
+            minTime,
+            maxTime,
+            true,
+            unit,
+            new Settings(ctx.canvas.height, ctx.canvas.width),
+        );
         points.forEach((point) => point.calculatePos());
         this.points = points;
     }
     render() {
+        this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
         this.yAxis.render(this.ctx);
         this.xAxis.render(this.ctx);
         // this.points.forEach((point) => point.render());
@@ -73,8 +97,6 @@ export default class Chart {
             this.ctx.moveTo(this.points[i].x, this.points[i].y);
             if (i < this.points.length - 1) {
                 this.ctx.lineTo(this.points[i + 1].x, this.points[i + 1].y);
-            } else {
-                console.log(new Date(this.points[i]?.date).getMinutes());
             }
         }
         this.ctx.stroke();

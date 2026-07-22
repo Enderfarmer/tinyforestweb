@@ -29,7 +29,7 @@ export type WeatherPoint =
     | "Tiny Forest 2 - Kontrollstation";
 
 export { weatherPoints } from "./api.ts";
-export type Unit = "ppm" | "°C" | "%" | "mm" | "µg/m³" | "m/s" | "hPa";
+export type Unit = "ppm" | "°C" | "%" | "mm" | "µg/m³" | "m/s" | "hPa" | "";
 export type FullDataList = {
     [key in WeatherPoint]: AdvancedWeatherData;
 };
@@ -39,3 +39,17 @@ type MonoParamEntry = {
     value: number;
 };
 export type ParamTimeline = MonoParamEntry[];
+export const dataParams: DataParam[] = [
+    "rain",
+    "windSpeed",
+    "windDirection",
+    "uvRadiation",
+    "soilPressure",
+    "temperature",
+    "humidity",
+    "co2",
+    "PM",
+    "soilMoisture",
+    "airPressure",
+    "NOX",
+];

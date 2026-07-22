@@ -1,4 +1,10 @@
-import { AdvancedWeatherData, WeatherData, WeatherPoint } from "./types";
+import {
+    AdvancedWeatherData,
+    DataParam,
+    ParamTimeline,
+    WeatherData,
+    WeatherPoint,
+} from "./types";
 
 const API_BASE_URL = "http://localhost:8080/api/weather";
 
@@ -59,6 +65,77 @@ export default async function fetchWeatherData(
             airPressure: Math.max(700, Math.random() * 1014),
         };
         return data;
+    }
+}
+export async function fetchWeatherDataForTime(
+    point: WeatherPoint,
+    start: Date,
+    end: Date,
+    param: DataParam,
+): Promise<ParamTimeline> {
+    try {
+        return (
+            await fetch(
+                `${API_BASE_URL}/api/interval/${point}/${param.toLowerCase()}`,
+                {
+                    body: new URLSearchParams({
+                        start: start.getTime().toString(),
+                        end: end.getTime().toString(),
+                    }),
+                },
+            )
+        ).json();
+    } finally {
+        // const yearDifference = end.getFullYear() - start.getFullYear();
+        // const monthDifference = (end.getMonth() - start.getMonth() + 12) % 12;
+        // const dayDifference =
+        //     ((end.getDate() - start.getDate() + 31) % 31) +
+        //     yearDifference * 365 +
+        //     monthDifference * 30;
+        const dataPointArray: ParamTimeline = [];
+        const steps = 10;
+        const stepSize = (end.getTime() - start.getTime()) / steps;
+        // const iCoef = dayDifference > 5 ? 1000 * 60 * 60 * 24 : 10;
+        // const limitValue = dayDifference > 5 ? dayDifference : 10;
+        for (let i = 0; i < steps; i++) {
+            let value = 0;
+            switch (param) {
+                case "rain":
+                    value = Math.random() * 10;
+                    break;
+                case "temperature":
+                    value = Math.random() * 30;
+                    break;
+                case "co2":
+                    value = Math.random() * 1000;
+                    break;
+                case "PM":
+                    value = Math.random() > 0.5 ? 5 : 7.5;
+                    break;
+                case "windSpeed":
+                    value = Math.random() * 5;
+                    break;
+                case "uvRadiation":
+                    value = Math.floor(Math.random() * 3);
+                    break;
+                case "humidity":
+                    value = Math.random() * 90;
+                    break;
+                case "soilMoisture":
+                    value = Math.random() * 90;
+                    break;
+                case "NOX":
+                    value = Math.random() * 90;
+                    break;
+                case "airPressure":
+                    value = Math.max(700, Math.random() * 1014);
+            }
+            dataPointArray.push({
+                time: start.getTime() + i * stepSize,
+                value,
+            });
+        }
+        return dataPointArray;
     }
 }
 export const weatherPoints = [

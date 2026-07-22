@@ -1,53 +1,49 @@
 import { Unit } from "../../types.ts";
-import {
-    AXIS_SCALING_LINE_LENGTH,
-    HEIGHT_STEPS,
-    TEXT_HEIGHT,
-    MAX_TEXT_WIDTH,
-    SCALING_LINE_START,
-    USABLE_CANVAS_HEIGHT,
-    CANVAS_WIDTH,
-    USABLE_CANVAS_WIDTH,
-    WIDTH_STEPS,
-    MAX_TEXT_WITH_YEAR_WIDTH,
-    MAX_TEXT_WITH_DATE_WIDTH,
-    SHORT_ARROW_LENGTH,
-    LONG_ARROW_LENGTH,
-} from "./Config.ts";
+import Settings, { DefaultSettings } from "./Settings.ts";
 
 export default class Axis {
     public minValue: number;
     public maxValue: number;
     public horizontal: boolean;
     public unit: Unit;
+    public settings: Settings;
 
     constructor(
         minVal: number = 0,
         maxVal: number,
         horizontal: boolean,
         unit: Unit,
+        settings: Settings = DefaultSettings,
     ) {
         this.minValue = minVal;
         this.maxValue = maxVal;
         this.horizontal = horizontal;
         this.unit = unit;
+        this.settings = settings;
     }
     writeWithZero(num: number) {
         return num >= 10 ? "" + num : "0" + num;
     }
     render(ctx: CanvasRenderingContext2D) {
-        ctx.font = TEXT_HEIGHT + "px serif";
+        ctx.font = this.settings.textHeight + "px serif";
         ctx.lineWidth = 2;
         ctx.beginPath();
         // Move the cursor to the left bottom corner of the canvas
-        ctx.moveTo(SCALING_LINE_START, USABLE_CANVAS_HEIGHT);
+        ctx.moveTo(
+            this.settings.scalingLineStart,
+            this.settings.usableCanvasHeight,
+        );
 
         if (this.horizontal) {
             // Draw a horizontal line across the bottom of the canvas
-            ctx.lineTo(CANVAS_WIDTH, USABLE_CANVAS_HEIGHT);
-            const distBetweenInscriptions = USABLE_CANVAS_WIDTH / WIDTH_STEPS;
+            ctx.lineTo(
+                this.settings.canvasWidth,
+                this.settings.usableCanvasHeight,
+            );
+            const distBetweenInscriptions =
+                this.settings.usableCanvasWidth / this.settings.widthSteps;
             const timeScalingStepSize =
-                (this.maxValue - this.minValue) / WIDTH_STEPS;
+                (this.maxValue - this.minValue) / this.settings.widthSteps;
             const hasYearDifference =
                 new Date(this.maxValue).getFullYear() !==
                 new Date(this.minValue).getFullYear();
@@ -56,56 +52,78 @@ export default class Axis {
                 new Date(this.maxValue).getDate() !==
                     new Date(this.minValue).getDate();
             const maxWidth = hasYearDifference
-                ? MAX_TEXT_WITH_YEAR_WIDTH
+                ? this.settings.maxTextWithYearWidth
                 : hasDayDifference
-                  ? MAX_TEXT_WITH_DATE_WIDTH
-                  : MAX_TEXT_WIDTH;
-            for (let i = 0; i <= WIDTH_STEPS; i++) {
-                let width = i * distBetweenInscriptions + SCALING_LINE_START;
+                  ? this.settings.maxTextWithDateWidth
+                  : this.settings.maxTextWidth;
+            console.log(this.minValue);
+            console.log(timeScalingStepSize);
+            for (let i = 0; i <= this.settings.widthSteps; i++) {
+                let width =
+                    i * distBetweenInscriptions +
+                    this.settings.scalingLineStart;
                 const date = new Date(this.minValue + i * timeScalingStepSize);
+                console.log(date);
                 ctx.moveTo(
                     width,
-                    USABLE_CANVAS_HEIGHT - AXIS_SCALING_LINE_LENGTH,
+                    this.settings.usableCanvasHeight -
+                        this.settings.scalingLineLength,
                 );
                 ctx.lineTo(
                     width,
-                    USABLE_CANVAS_HEIGHT + AXIS_SCALING_LINE_LENGTH,
+                    this.settings.usableCanvasHeight +
+                        this.settings.scalingLineLength,
                 );
                 ctx.fillText(
-                    `${hasDayDifference ? this.writeWithZero(date.getDate()) + "." + this.writeWithZero(date.getMonth()) : ""}${hasYearDifference ? "." + date.getFullYear() + ", " : ""}${this.writeWithZero(date.getHours())}:${this.writeWithZero(date.getMinutes())}`,
-                    width - MAX_TEXT_WIDTH / 2,
-                    USABLE_CANVAS_HEIGHT + TEXT_HEIGHT + 5,
+                    `${hasDayDifference ? this.writeWithZero(date.getDate() + 1) + "." + this.writeWithZero(date.getMonth() + 1) : ""}${hasYearDifference ? "." + date.getFullYear() : ""}${hasDayDifference && !hasYearDifference ? ", " : ""}${!hasYearDifference ? this.writeWithZero(date.getHours()) + ":" : ""}${!hasYearDifference ? this.writeWithZero(date.getMinutes()) : ""} `,
+                    width - this.settings.maxTextWidth / 2,
+                    this.settings.usableCanvasHeight +
+                        this.settings.textHeight +
+                        5,
                     maxWidth,
                 );
             }
-            ctx.moveTo(CANVAS_WIDTH - 2, USABLE_CANVAS_HEIGHT);
-            ctx.lineTo(
-                CANVAS_WIDTH - LONG_ARROW_LENGTH,
-                USABLE_CANVAS_HEIGHT - SHORT_ARROW_LENGTH,
+            ctx.moveTo(
+                this.settings.canvasWidth - 2,
+                this.settings.usableCanvasHeight,
             );
-            ctx.moveTo(CANVAS_WIDTH - 2, USABLE_CANVAS_HEIGHT);
             ctx.lineTo(
-                CANVAS_WIDTH - LONG_ARROW_LENGTH,
-                USABLE_CANVAS_HEIGHT + SHORT_ARROW_LENGTH,
+                this.settings.canvasWidth - this.settings.longArrowLength,
+                this.settings.usableCanvasHeight -
+                    this.settings.shortArrowLength,
+            );
+            ctx.moveTo(
+                this.settings.canvasWidth - 2,
+                this.settings.usableCanvasHeight,
+            );
+            ctx.lineTo(
+                this.settings.canvasWidth - this.settings.longArrowLength,
+                this.settings.usableCanvasHeight +
+                    this.settings.shortArrowLength,
             );
         } else {
             const distBetweenInscriptions =
-                USABLE_CANVAS_HEIGHT / HEIGHT_STEPS - 1;
+                this.settings.usableCanvasHeight / this.settings.heightSteps -
+                1;
             const scalingStepSize =
-                (this.maxValue - this.minValue) / HEIGHT_STEPS;
-            ctx.lineTo(SCALING_LINE_START, 0);
-            for (let i = 0; i <= HEIGHT_STEPS; i++) {
-                let height = USABLE_CANVAS_HEIGHT - i * distBetweenInscriptions;
+                (this.maxValue - this.minValue) / this.settings.heightSteps;
+            ctx.lineTo(this.settings.scalingLineStart, 0);
+            for (let i = 0; i <= this.settings.heightSteps; i++) {
+                let height =
+                    this.settings.usableCanvasHeight -
+                    i * distBetweenInscriptions;
 
                 // Move to the starting position
                 ctx.moveTo(
-                    SCALING_LINE_START - AXIS_SCALING_LINE_LENGTH,
+                    this.settings.scalingLineStart -
+                        this.settings.scalingLineLength,
                     height,
                 );
 
                 // Draw the scaling line
                 ctx.lineTo(
-                    SCALING_LINE_START + AXIS_SCALING_LINE_LENGTH,
+                    this.settings.scalingLineStart +
+                        this.settings.scalingLineLength,
                     height,
                 );
 
@@ -114,22 +132,21 @@ export default class Axis {
                     (this.minValue + i * scalingStepSize).toFixed(1) +
                         this.unit,
                     0,
-                    height + TEXT_HEIGHT / 2 - 6,
-                    MAX_TEXT_WIDTH,
+                    height + this.settings.textHeight / 2 - 6,
+                    this.settings.maxTextWidth,
                 );
             }
-            ctx.moveTo(SCALING_LINE_START, 2);
+            ctx.moveTo(this.settings.scalingLineStart, 2);
             ctx.lineTo(
-                SCALING_LINE_START - SHORT_ARROW_LENGTH,
-                LONG_ARROW_LENGTH,
+                this.settings.scalingLineStart - this.settings.shortArrowLength,
+                this.settings.longArrowLength,
             );
-            ctx.moveTo(SCALING_LINE_START, 2);
+            ctx.moveTo(this.settings.scalingLineStart, 2);
             ctx.lineTo(
-                SCALING_LINE_START + SHORT_ARROW_LENGTH,
-                LONG_ARROW_LENGTH,
+                this.settings.scalingLineStart + this.settings.shortArrowLength,
+                this.settings.longArrowLength,
             );
         }
         ctx.stroke();
-        // ctx.closePath();
     }
 }

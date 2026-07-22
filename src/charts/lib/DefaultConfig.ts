@@ -1,6 +1,6 @@
 export const POINT_RADIUS = 2.5;
-export const CANVAS_HEIGHT = 600;
-export const CANVAS_WIDTH = 1100;
+export const CANVAS_HEIGHT = 300;
+export const CANVAS_WIDTH = 700;
 export const USABLE_CANVAS_HEIGHT = CANVAS_HEIGHT - 50;
 export const HEIGHT_STEPS = 15;
 export const WIDTH_STEPS = 9;

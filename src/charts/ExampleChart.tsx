@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Chart from "./lib/Chart.ts";
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from "./lib/Config.ts";
 
 export default function ExampleChart() {
     const canvas = useRef<HTMLCanvasElement>(null);
@@ -38,15 +37,12 @@ export default function ExampleChart() {
         );
         chart.render();
     }
-    useEffect(() => {
-        render(canvas.current?.getContext("2d") as CanvasRenderingContext2D);
-    });
-    return (
-        <canvas
-            id="chart"
-            ref={canvas}
-            width={CANVAS_WIDTH}
-            height={CANVAS_HEIGHT}
-        />
+    setInterval(
+        () =>
+            render(
+                canvas.current?.getContext("2d") as CanvasRenderingContext2D,
+            ),
+        1000,
     );
+    return <canvas id="chart" ref={canvas} width={"1000px"} height={"500px"} />;
 }

@@ -3,7 +3,9 @@ import { WeatherPoint, weatherPoints } from "./types.ts";
 import SchoolTable from "./tables/SchoolTable.tsx";
 import ComparisonTable from "./tables/ComparisonTable.tsx";
 import SinglePoint from "./tables/SinglePoint.tsx";
-import ExampleChart from "./charts/ExampleChart.tsx";
+import SinglePointChart from "./charts/SinglePointChart.tsx";
+import SchoolChart from "./charts/SchoolChart.tsx";
+import ComparisonChart from "./charts/ComparisonChart.tsx";
 export const CHANGE_RATE = 1000 * 10;
 function App() {
     const [isRaw, setIsRaw] = useState(true);
@@ -55,7 +57,7 @@ function App() {
                 {tableOrChart === "table" ? (
                     <SchoolTable isRaw={isRaw} />
                 ) : (
-                    <ExampleChart />
+                    <SchoolChart isRaw={isRaw} />
                 )}
                 <h2>
                     Vergleich zwischen zwei Punkten{" "}
@@ -98,8 +100,17 @@ function App() {
                         ))}
                     </select>
                 </div>
-                {tableOrChart === "table" && (
+                <span className="text-danger">{aWeatherPoint} in rot</span>
+                <br />
+                <span className="text-success">{bWeatherPoint} in grün</span>
+                {tableOrChart === "table" ? (
                     <ComparisonTable
+                        pointA={aWeatherPoint}
+                        pointB={bWeatherPoint}
+                        isRaw={isRaw}
+                    />
+                ) : (
+                    <ComparisonChart
                         pointA={aWeatherPoint}
                         pointB={bWeatherPoint}
                         isRaw={isRaw}
@@ -120,8 +131,10 @@ function App() {
                         </option>
                     ))}
                 </select>
-                {tableOrChart === "table" && (
+                {tableOrChart === "table" ? (
                     <SinglePoint point={cWeatherPoint} isRaw={isRaw} />
+                ) : (
+                    <SinglePointChart point={cWeatherPoint} isRaw={isRaw} />
                 )}
             </div>
         </div>
