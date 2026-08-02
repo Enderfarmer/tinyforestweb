@@ -26,6 +26,16 @@ function App() {
                     <h1 className="text-white">
                         Projekt Tiny forest: Macht er einen Unterschied?
                     </h1>
+
+                    <img
+                        src="/arrow-down.svg"
+                        alt="Daten ansehen"
+                        className="my-5 p-4"
+                        style={{ cursor: "pointer" }}
+                        onClick={() => {
+                            window.scroll(0, window.innerHeight);
+                        }}
+                    />
                 </div>
             </div>
             <div className="container">
