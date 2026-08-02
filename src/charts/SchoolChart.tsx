@@ -7,6 +7,7 @@ import getUnit from "./getUnit.ts";
 
 export default function SchoolChart() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const [showGrid, setShowGrid] = useState<boolean>(false);
     const [startDate, setStartDate] = useState<Date>(
         () => new Date(Date.now() - 1000 * 60 * 60 * 24),
     );
@@ -45,10 +46,11 @@ export default function SchoolChart() {
                 schoolWeatherData,
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
+                showGrid,
             );
             chart.render();
         }
-    }, [schoolWeatherData, selectedParam]);
+    }, [schoolWeatherData, selectedParam, showGrid]);
 
     // 3. Handle interval preset changes correctly
     const handleIntervalChange = (value: string) => {
@@ -142,6 +144,18 @@ export default function SchoolChart() {
                         if (val) setEndDate(new Date(val));
                     }}
                 />
+            </div>
+            <div className="form-check">
+                <input
+                    type="checkbox"
+                    id="school-grid"
+                    className="form-check-input"
+                    checked={showGrid}
+                    onChange={(e) => setShowGrid(e.currentTarget.checked)}
+                />
+                <label className="form-check-label" htmlFor="school-grid">
+                    Raster anzeigen
+                </label>
             </div>
             <canvas
                 id="school-chart"

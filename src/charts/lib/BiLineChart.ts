@@ -17,7 +17,7 @@ export default class BiLineChart {
         secondDataList: ParamTimeline,
         ctx: CanvasRenderingContext2D,
         unit: Unit,
-        isRaw: boolean = false,
+        showGrid: boolean = false,
     ) {
         this.ctx = ctx;
         this.propToChart = propToChart;
@@ -103,14 +103,14 @@ export default class BiLineChart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width),
+            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
         );
         this.xAxis = new Axis(
             minTime,
             maxTime,
             true,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width),
+            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
         );
         firstLine.forEach((point) => point.calculatePos());
         secondLine.forEach((point) => point.calculatePos());

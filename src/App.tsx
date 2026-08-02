@@ -49,7 +49,7 @@ function App() {
                         }
                     >
                         <option value="table">Tabellen</option>
-                        <option value="chart">Grafiken</option>
+                        <option value="chart">Graphe</option>
                     </select>
                 </div>
                 {tableOrChart === "table" ? <SchoolTable /> : <SchoolChart />}

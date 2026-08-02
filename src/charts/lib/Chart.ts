@@ -5,7 +5,6 @@ import Settings from "./Settings.ts";
 
 export default class Chart {
     public ctx: CanvasRenderingContext2D;
-    private propToChart: DataParam;
     private points: ChartedPoint[];
     public xAxis: Axis;
     public yAxis: Axis;
@@ -15,10 +14,9 @@ export default class Chart {
         dataList: ParamTimeline,
         ctx: CanvasRenderingContext2D,
         unit: Unit,
-        isRaw: boolean = false,
+        showGrid: boolean = false,
     ) {
         this.ctx = ctx;
-        this.propToChart = propToChart;
         let handledFirstEntry = false;
         let minYValue: number = 50;
         let maxYValue: number = 120;
@@ -66,7 +64,7 @@ export default class Chart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width),
+            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
             propToChart,
         );
         this.xAxis = new Axis(
@@ -74,7 +72,7 @@ export default class Chart {
             maxTime,
             true,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width),
+            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
             propToChart,
         );
         points.forEach((point) => point.calculatePos());

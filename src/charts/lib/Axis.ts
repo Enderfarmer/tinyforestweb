@@ -83,6 +83,21 @@ export default class Axis {
                         5,
                     maxWidth,
                 );
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
+                const previousLineWidth = ctx.lineWidth;
+                ctx.lineWidth = 1;
+                ctx.moveTo(
+                    width,
+                    this.settings.usableCanvasHeight -
+                        this.settings.scalingLineLength,
+                );
+                if (this.settings.showGrid) ctx.lineTo(width, 0);
+                ctx.stroke();
+                ctx.lineWidth = previousLineWidth;
+                ctx.strokeStyle = "black";
+                ctx.beginPath();
             }
             ctx.moveTo(
                 this.settings.canvasWidth - 2,
@@ -128,14 +143,7 @@ export default class Axis {
                     height,
                 );
                 ctx.stroke();
-
                 ctx.beginPath();
-                console.log(
-                    process(
-                        this.minValue + i * scalingStepSize,
-                        this.paramToChart,
-                    ),
-                );
                 ctx.strokeStyle = process(
                     this.minValue + i * scalingStepSize,
                     this.paramToChart,
@@ -153,6 +161,19 @@ export default class Axis {
                     this.settings.maxTextWidth,
                 );
                 ctx.stroke();
+                ctx.beginPath();
+                ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
+                const previousLineWidth = ctx.lineWidth;
+                ctx.lineWidth = 1;
+                ctx.moveTo(
+                    this.settings.scalingLineStart +
+                        this.settings.scalingLineLength,
+                    height,
+                );
+                if (this.settings.showGrid)
+                    ctx.lineTo(this.settings.canvasWidth, height);
+                ctx.stroke();
+                ctx.lineWidth = previousLineWidth;
                 ctx.strokeStyle = "black";
                 ctx.fillStyle = "black";
                 ctx.beginPath();
