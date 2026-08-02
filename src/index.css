@@ -35,3 +35,8 @@ table {
 #tooltip {
     cursor: pointer;
 }
+html {
+    scroll-behavior: smooth;
+    scrollbar-color: green white;
+    scrollbar-width: thin;
+}

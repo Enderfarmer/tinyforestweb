@@ -24,7 +24,7 @@ function App() {
             <div className="hero-container">
                 <div>
                     <h1 className="text-white">
-                        Projekt Tiny forest: Macht er einen Unterschied?
+                        Projekt Tiny Forest: Macht er einen Unterschied?
                     </h1>
 
                     <img
