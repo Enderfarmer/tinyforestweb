@@ -13,11 +13,13 @@ export const mock: AdvancedWeatherData = {
     windSpeed: 2,
     windDirection: "N",
     uvRadiation: 1,
-    soilPressure: 0,
     temperature: 20,
     humidity: 50,
     co2: 2,
-    PM: 7.5,
+    PM2p5: 7.5,
+    PM5: 7.5,
+    PM7p5: 7.5,
+    PM10: 7.5,
     soilMoisture: 30,
     airPressure: 1013,
     NOX: 0.1,
@@ -34,11 +36,13 @@ export default async function fetchWeatherData(
                     rain: Math.random() * 10,
                     temperature: Math.random() * 30,
                     co2: Math.random() * 1000,
-                    PM: Math.random() > 0.5 ? 5 : 7.5,
+                    PM2p5: Math.random() * 50,
+                    PM5: Math.random() * 50,
+                    PM7p5: Math.random() * 50,
+                    PM10: Math.random() * 50,
                     windSpeed: Math.random() * 5,
                     windDirection: "NE",
                     uvRadiation: 1,
-                    soilPressure: Math.random() * 10,
                     humidity: Math.max(20, Math.random() * 70),
                     soilMoisture: Math.random() * 90,
                     NOX: 1,
@@ -54,11 +58,13 @@ export default async function fetchWeatherData(
             rain: Math.random() * 10,
             temperature: Math.random() * 30,
             co2: Math.random() * 1000,
-            PM: Math.random() > 0.5 ? 5 : 7.5,
+            PM2p5: Math.random() * 50,
+            PM5: Math.random() * 50,
+            PM7p5: Math.random() * 50,
+            PM10: Math.random() * 50,
             windSpeed: Math.random() * 5,
             windDirection: "NE",
             uvRadiation: 1,
-            soilPressure: Math.random() * 10,
             humidity: Math.max(20, Math.random() * 70),
             soilMoisture: Math.random() * 90,
             NOX: 1,
@@ -109,8 +115,17 @@ export async function fetchWeatherDataForTime(
                 case "co2":
                     value = Math.random() * 1000;
                     break;
-                case "PM":
-                    value = Math.random() > 0.5 ? 5 : 7.5;
+                case "PM2p5":
+                    value = Math.random() * 50;
+                    break;
+                case "PM5":
+                    value = Math.random() * 50;
+                    break;
+                case "PM7p5":
+                    value = Math.random() * 50;
+                    break;
+                case "PM10":
+                    value = Math.random() * 50;
                     break;
                 case "windSpeed":
                     value = Math.random() * 5;

@@ -1,13 +1,7 @@
 import { WeatherData } from "../types.ts";
 import transform from "../transform.tsx";
 
-export default function DisplayData({
-    data,
-    isRaw,
-}: {
-    data: WeatherData;
-    isRaw: boolean;
-}) {
+export default function DisplayData({ data }: { data: WeatherData }) {
     return (
         <table className="table">
             <thead>
@@ -17,13 +11,13 @@ export default function DisplayData({
                     <th>
                         CO<sub>2</sub>
                     </th>
-                    <th>PM (Luftverschmutzung)</th>
+                    <th>PM (nach Partikelgrößen)</th>
                     <th>Bodenfeuchte</th>
                     <th>Luftdruck</th>
                     <th>NOX</th>
                 </tr>
             </thead>
-            <tbody>{transform(data, isRaw)}</tbody>
+            <tbody>{transform(data)}</tbody>
         </table>
     );
 }

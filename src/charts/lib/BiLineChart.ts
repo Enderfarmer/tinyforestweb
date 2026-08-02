@@ -54,11 +54,7 @@ export default class BiLineChart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(
-                            ctx.canvas.height,
-                            ctx.canvas.width,
-                            isRaw,
-                        ),
+                        new Settings(ctx.canvas.height, ctx.canvas.width),
                     ),
                 );
             } else {
@@ -91,11 +87,7 @@ export default class BiLineChart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(
-                            ctx.canvas.height,
-                            ctx.canvas.width,
-                            isRaw,
-                        ),
+                        new Settings(ctx.canvas.height, ctx.canvas.width),
                     ),
                 );
             } else {
@@ -111,7 +103,7 @@ export default class BiLineChart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, isRaw),
+            new Settings(ctx.canvas.height, ctx.canvas.width),
         );
         this.xAxis = new Axis(
             minTime,
@@ -134,10 +126,6 @@ export default class BiLineChart {
         this.ctx.strokeStyle = "red";
         for (let i = 0; i < this.firstLine.length; i++) {
             this.firstLine[i].render();
-            console.log(
-                "Rendering point: " + this.firstLine[i].x,
-                this.firstLine[i].y,
-            );
 
             this.ctx.moveTo(this.firstLine[i].x, this.firstLine[i].y);
             if (i < this.firstLine.length - 1) {
@@ -153,10 +141,6 @@ export default class BiLineChart {
         this.ctx.strokeStyle = "green";
         for (let i = 0; i < this.secondLine.length; i++) {
             this.secondLine[i].render();
-            console.log(
-                "Rendering point: " + this.secondLine[i].x,
-                this.secondLine[i].y,
-            );
 
             this.ctx.moveTo(this.secondLine[i].x, this.secondLine[i].y);
             if (i < this.secondLine.length - 1) {

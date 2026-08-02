@@ -1,4 +1,5 @@
-import { Unit } from "../../types.ts";
+import process from "../../process/process.ts";
+import { DataParam, Unit } from "../../types.ts";
 import Settings, { DefaultSettings } from "./Settings.ts";
 
 export default class Axis {
@@ -7,6 +8,7 @@ export default class Axis {
     public horizontal: boolean;
     public unit: Unit;
     public settings: Settings;
+    public paramToChart: DataParam;
 
     constructor(
         minVal: number = 0,
@@ -14,12 +16,14 @@ export default class Axis {
         horizontal: boolean,
         unit: Unit,
         settings: Settings = DefaultSettings,
+        paramToChart: DataParam = "temperature",
     ) {
         this.minValue = minVal;
         this.maxValue = maxVal;
         this.horizontal = horizontal;
         this.unit = unit;
         this.settings = settings;
+        this.paramToChart = paramToChart;
     }
     writeWithZero(num: number) {
         return num >= 10 ? "" + num : "0" + num;
@@ -56,14 +60,11 @@ export default class Axis {
                 : hasDayDifference
                   ? this.settings.maxTextWithDateWidth
                   : this.settings.maxTextWidth;
-            console.log(this.minValue);
-            console.log(timeScalingStepSize);
             for (let i = 0; i <= this.settings.widthSteps; i++) {
                 let width =
                     i * distBetweenInscriptions +
                     this.settings.scalingLineStart;
                 const date = new Date(this.minValue + i * timeScalingStepSize);
-                console.log(date);
                 ctx.moveTo(
                     width,
                     this.settings.usableCanvasHeight -
@@ -126,7 +127,23 @@ export default class Axis {
                         this.settings.scalingLineLength,
                     height,
                 );
+                ctx.stroke();
 
+                ctx.beginPath();
+                console.log(
+                    process(
+                        this.minValue + i * scalingStepSize,
+                        this.paramToChart,
+                    ),
+                );
+                ctx.strokeStyle = process(
+                    this.minValue + i * scalingStepSize,
+                    this.paramToChart,
+                );
+                ctx.fillStyle = process(
+                    this.minValue + i * scalingStepSize,
+                    this.paramToChart,
+                );
                 // Write the scaling number
                 ctx.fillText(
                     (this.minValue + i * scalingStepSize).toFixed(1) +
@@ -135,6 +152,10 @@ export default class Axis {
                     height + this.settings.textHeight / 2 - 6,
                     this.settings.maxTextWidth,
                 );
+                ctx.stroke();
+                ctx.strokeStyle = "black";
+                ctx.fillStyle = "black";
+                ctx.beginPath();
             }
             ctx.moveTo(this.settings.scalingLineStart, 2);
             ctx.lineTo(

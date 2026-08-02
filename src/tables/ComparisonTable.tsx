@@ -44,7 +44,10 @@ export default function ComparisonTable({
                     ),
                     humidity: Math.floor(dataA.humidity - dataB.humidity),
                     co2: Math.floor(dataA.co2 - dataB.co2),
-                    PM: 5, // TODO: dataA.PM - dataB.PM;
+                    PM2p5: Math.floor(dataA.PM2p5 - dataB.PM2p5),
+                    PM5: Math.floor(dataA.PM5 - dataB.PM5),
+                    PM7p5: Math.floor(dataA.PM7p5 - dataB.PM7p5),
+                    PM10: Math.floor(dataA.PM10 - dataB.PM10),
                     soilMoisture: Math.floor(
                         dataA.soilMoisture - dataB.soilMoisture,
                     ),
@@ -74,9 +77,9 @@ export default function ComparisonTable({
                 </tr>
             </thead>
             <tbody>
-                {transform(toWeatherData(actualPointAData), isRaw)}
-                {transform(toWeatherData(actualPointBData), isRaw)}
-                {transform(toWeatherData(resultingData), isRaw)}
+                {transform(toWeatherData(actualPointAData))}
+                {transform(toWeatherData(actualPointBData))}
+                {transform(toWeatherData(resultingData), false)}
             </tbody>
         </table>
     );

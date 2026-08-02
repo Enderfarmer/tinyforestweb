@@ -29,18 +29,15 @@ export default class Settings {
     public usableCanvasWidth: number;
     public longArrowLength: number = LONG_ARROW_LENGTH;
     public shortArrowLength: number = SHORT_ARROW_LENGTH;
-    public isRaw: boolean = false;
 
     constructor(
         canvasHeight: number = CANVAS_HEIGHT,
         canvasWidth: number = CANVAS_WIDTH,
-        isRaw: boolean = false,
     ) {
         this.canvasHeight = canvasHeight;
         this.canvasWidth = canvasWidth;
         this.usableCanvasHeight = canvasHeight - 50;
         this.usableCanvasWidth = canvasWidth - 90;
-        this.isRaw = isRaw;
     }
 }
 export const DefaultSettings = new Settings(CANVAS_HEIGHT, CANVAS_WIDTH);

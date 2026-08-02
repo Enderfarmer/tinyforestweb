@@ -8,7 +8,6 @@ import SchoolChart from "./charts/SchoolChart.tsx";
 import ComparisonChart from "./charts/ComparisonChart.tsx";
 export const CHANGE_RATE = 1000 * 10;
 function App() {
-    const [isRaw, setIsRaw] = useState(true);
     const [tableOrChart, setTableOrChart] = useState<"table" | "chart">(
         "chart",
     );
@@ -42,23 +41,8 @@ function App() {
                         <option value="table">Tabellen</option>
                         <option value="chart">Grafiken</option>
                     </select>
-                    {tableOrChart === "table" && (
-                        <select
-                            id="raw-processed"
-                            value={isRaw ? "raw" : "processed"}
-                            onChange={(e) => setIsRaw(e.target.value === "raw")}
-                            className="form-control form-select m-3 w-50"
-                        >
-                            <option value="raw">Rohdaten</option>
-                            <option value="processed">Bewertete Daten</option>
-                        </select>
-                    )}
                 </div>
-                {tableOrChart === "table" ? (
-                    <SchoolTable isRaw={isRaw} />
-                ) : (
-                    <SchoolChart isRaw={isRaw} />
-                )}
+                {tableOrChart === "table" ? <SchoolTable /> : <SchoolChart />}
                 <h2>
                     Vergleich zwischen zwei Punkten{" "}
                     <img
@@ -107,13 +91,11 @@ function App() {
                     <ComparisonTable
                         pointA={aWeatherPoint}
                         pointB={bWeatherPoint}
-                        isRaw={isRaw}
                     />
                 ) : (
                     <ComparisonChart
                         pointA={aWeatherPoint}
                         pointB={bWeatherPoint}
-                        isRaw={isRaw}
                     />
                 )}
                 <h2>Einzelne Wetterstation</h2>
@@ -132,9 +114,9 @@ function App() {
                     ))}
                 </select>
                 {tableOrChart === "table" ? (
-                    <SinglePoint point={cWeatherPoint} isRaw={isRaw} />
+                    <SinglePoint point={cWeatherPoint} />
                 ) : (
-                    <SinglePointChart point={cWeatherPoint} isRaw={isRaw} />
+                    <SinglePointChart point={cWeatherPoint} />
                 )}
             </div>
         </div>

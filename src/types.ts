@@ -1,10 +1,12 @@
-type PM_TYPE = 10 | 7.5 | 5 | 2.5;
 type Direction = "N" | "NE" | "E" | "SE" | "S" | "SW" | "W" | "NW";
 interface WeatherData {
     temperature: number;
     humidity: number;
     co2: number;
-    PM: PM_TYPE;
+    PM2p5: number;
+    PM5: number;
+    PM7p5: number;
+    PM10: number;
     soilMoisture: number;
     NOX: number;
     airPressure: number;
@@ -16,7 +18,6 @@ interface AdvancedWeatherData extends WeatherData {
     windSpeed: number;
     windDirection: Direction;
     uvRadiation: number;
-    soilPressure: number;
 }
 
 export type { WeatherData, AdvancedWeatherData };
@@ -44,11 +45,13 @@ export const dataParams: DataParam[] = [
     "windSpeed",
     "windDirection",
     "uvRadiation",
-    "soilPressure",
     "temperature",
     "humidity",
     "co2",
-    "PM",
+    "PM2p5",
+    "PM5",
+    "PM7p5",
+    "PM10",
     "soilMoisture",
     "airPressure",
     "NOX",

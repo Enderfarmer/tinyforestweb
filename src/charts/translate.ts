@@ -4,7 +4,10 @@ const translationMap: Record<string, string> = {
     temperature: "Temperatur",
     humidity: "Luftfeuchtigkeit",
     co2: "CO₂",
-    PM: "Feinstaub",
+    PM2p5: "Feinstaub der Größe 2,5 µm",
+    PM5: "Feinstaub der Größe 5 µm",
+    PM7p5: "Feinstaub der Größe 7,5 µm",
+    PM10: "Feinstaub der Größe 10 µm",
     soilMoisture: "Bodenfeuchtigkeit",
     NOX: "Stickstoffoxide",
     airPressure: "Luftdruck",
@@ -12,7 +15,6 @@ const translationMap: Record<string, string> = {
     windSpeed: "Windgeschwindigkeit",
     windDirection: "Windrichtung",
     uvRadiation: "UV-Strahlungsindex",
-    soilPressure: "Bodendruck",
 };
 export default function translate(param: DataParam): string {
     return translationMap[param];

@@ -51,11 +51,7 @@ export default class Chart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(
-                            ctx.canvas.height,
-                            ctx.canvas.width,
-                            isRaw,
-                        ),
+                        new Settings(ctx.canvas.height, ctx.canvas.width),
                     ),
                 );
             } else {
@@ -70,7 +66,8 @@ export default class Chart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, isRaw),
+            new Settings(ctx.canvas.height, ctx.canvas.width),
+            propToChart,
         );
         this.xAxis = new Axis(
             minTime,
@@ -78,6 +75,7 @@ export default class Chart {
             true,
             unit,
             new Settings(ctx.canvas.height, ctx.canvas.width),
+            propToChart,
         );
         points.forEach((point) => point.calculatePos());
         this.points = points;
@@ -89,10 +87,6 @@ export default class Chart {
         // this.points.forEach((point) => point.render());
         for (let i = 0; i < this.points.length; i++) {
             this.points[i].render();
-            console.log(
-                "Rendering point: " + this.points[i].x,
-                this.points[i].y,
-            );
 
             this.ctx.moveTo(this.points[i].x, this.points[i].y);
             if (i < this.points.length - 1) {

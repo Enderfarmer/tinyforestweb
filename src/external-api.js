@@ -9,7 +9,6 @@ application.get("/api/weather/:id", (req, res) => {
         windSpeed: 2,
         windDirection: "N",
         uvRadiation: 1,
-        soilPressure: 0,
         temperature: 20,
         humidity: 50,
         co2: 2,
