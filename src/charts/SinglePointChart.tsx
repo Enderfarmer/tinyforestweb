@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchWeatherDataForTime } from "../api.ts";
 import {
-    AdvancedWeatherData,
     dataParams,
     ParamTimeline,
     WeatherData,
@@ -11,13 +10,7 @@ import Chart from "./lib/Chart.ts";
 import translate from "./translate.ts";
 import getUnit from "./getUnit.ts";
 
-export default function SinglePointChart({
-    point,
-    isRaw,
-}: {
-    point: WeatherPoint;
-    isRaw: boolean;
-}) {
+export default function SinglePointChart({ point }: { point: WeatherPoint }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [startDate, setStartDate] = useState<Date>(
         new Date(Date.now() - 1000 * 60 * 60 * 24),
@@ -33,7 +26,6 @@ export default function SinglePointChart({
         );
     }, [startDate, endDate, selectedParam, point]);
     if (weatherData) {
-        const previousCanvas = canvasRef.current;
         let canvas = canvasRef.current;
         if (canvas) {
             const chart = new Chart(
@@ -41,7 +33,6 @@ export default function SinglePointChart({
                 weatherData,
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
-                isRaw,
             );
             chart.render();
         }

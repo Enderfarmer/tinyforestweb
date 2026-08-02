@@ -4,7 +4,7 @@ import transform from "../transform.tsx";
 import { AdvancedWeatherData } from "../types.ts";
 import { CHANGE_RATE } from "../App.tsx";
 
-export default function SchoolTable({ isRaw }: { isRaw: boolean }) {
+export default function SchoolTable() {
     const [isInitialized, setIsInitialized] = useState(false);
     const [schoolWeatherData, setSchoolWeatherData] =
         useState<AdvancedWeatherData>(mock);
@@ -38,7 +38,7 @@ export default function SchoolTable({ isRaw }: { isRaw: boolean }) {
                         <th>Bodendruck</th>
                     </tr>
                 </thead>
-                <tbody>{transform(schoolWeatherData, isRaw)}</tbody>
+                <tbody>{transform(schoolWeatherData)}</tbody>
             </table>
         </>
     );

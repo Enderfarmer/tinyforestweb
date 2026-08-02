@@ -5,7 +5,7 @@ import Chart from "./lib/Chart.ts";
 import translate from "./translate.ts";
 import getUnit from "./getUnit.ts";
 
-export default function SchoolChart({ isRaw }: { isRaw: boolean }) {
+export default function SchoolChart() {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [startDate, setStartDate] = useState<Date>(
         () => new Date(Date.now() - 1000 * 60 * 60 * 24),
@@ -45,11 +45,10 @@ export default function SchoolChart({ isRaw }: { isRaw: boolean }) {
                 schoolWeatherData,
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
-                isRaw,
             );
             chart.render();
         }
-    }, [schoolWeatherData, selectedParam, isRaw]);
+    }, [schoolWeatherData, selectedParam]);
 
     // 3. Handle interval preset changes correctly
     const handleIntervalChange = (value: string) => {

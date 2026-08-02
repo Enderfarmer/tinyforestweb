@@ -13,11 +13,9 @@ import BiLineChart from "./lib/BiLineChart.ts";
 export default function ComparisonChart({
     pointA,
     pointB,
-    isRaw,
 }: {
     pointA: WeatherPoint;
     pointB: WeatherPoint;
-    isRaw: boolean;
 }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const [startDate, setStartDate] = useState<Date>(
@@ -46,7 +44,6 @@ export default function ComparisonChart({
                 secondWeatherData,
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
-                isRaw,
             );
             chart.render();
         }

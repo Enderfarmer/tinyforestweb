@@ -5,13 +5,7 @@ import DisplayData from "./DisplayData.tsx";
 import { CHANGE_RATE } from "../App.tsx";
 import toWeatherData from "../toWeatherData.ts";
 
-export default function SinglePoint({
-    point,
-    isRaw,
-}: {
-    point: WeatherPoint;
-    isRaw: boolean;
-}) {
+export default function SinglePoint({ point }: { point: WeatherPoint }) {
     const [resultingData, setResultingData] = useState<WeatherData>(mock);
     useEffect(() => {
         fetchWeatherData(point).then((data) => {
@@ -23,5 +17,5 @@ export default function SinglePoint({
             });
         }, CHANGE_RATE);
     }, [point]);
-    return <DisplayData data={toWeatherData(resultingData)} isRaw={isRaw} />;
+    return <DisplayData data={toWeatherData(resultingData)} />;
 }

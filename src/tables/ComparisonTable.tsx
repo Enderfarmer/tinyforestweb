@@ -8,11 +8,9 @@ import { CHANGE_RATE } from "../App.tsx";
 export default function ComparisonTable({
     pointA,
     pointB,
-    isRaw,
 }: {
     pointA: WeatherPoint;
     pointB: WeatherPoint;
-    isRaw: boolean;
 }) {
     let pointAData = fetchWeatherData(pointA);
     let pointBData = fetchWeatherData(pointB);
@@ -27,7 +25,10 @@ export default function ComparisonTable({
                 temperature: dataA.temperature - dataB.temperature,
                 humidity: dataA.humidity - dataB.humidity,
                 co2: dataA.co2 - dataB.co2,
-                PM: 5, // TODO: dataA.PM - dataB.PM;
+                PM2p5: dataA.PM2p5 - dataB.PM2p5, // TODO: dataA.PM - dataB.PM;
+                PM5: dataA.PM5 - dataB.PM5, // TODO: dataA.PM - dataB.PM;
+                PM7p5: dataA.PM7p5 - dataB.PM7p5, // TODO: dataA.PM - dataB.PM;
+                PM10: dataA.PM10 - dataB.PM10, // TODO: dataA.PM - dataB.PM;
                 soilMoisture: dataA.soilMoisture - dataB.soilMoisture,
                 airPressure: dataA.airPressure - dataB.airPressure,
                 NOX: dataA.NOX - dataB.NOX,
