@@ -36,6 +36,7 @@ export default function SinglePointChart({ point }: { point: WeatherPoint }) {
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
                 showGrid,
+                "sp-tooltip",
             );
             chart.render();
         }

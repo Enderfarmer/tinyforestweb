@@ -47,6 +47,7 @@ export default function SchoolChart() {
                 canvas.getContext("2d")!,
                 getUnit(selectedParam)!,
                 showGrid,
+                "s-tooltip",
             );
             chart.render();
         }

@@ -56,3 +56,12 @@ export const dataParams: DataParam[] = [
     "airPressure",
     "NOX",
 ];
+
+export type Line = {
+    x1: number;
+    x2: number;
+    startY: number;
+    m: number;
+    minActualValue: number;
+    mForActualValue: number;
+};

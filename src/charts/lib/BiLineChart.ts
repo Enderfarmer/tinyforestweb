@@ -1,6 +1,7 @@
-import { DataParam, ParamTimeline, Unit } from "../../types.ts";
+import { DataParam, Line, ParamTimeline, Unit } from "../../types.ts";
 import Axis from "./Axis.ts";
 import ChartedPoint from "./ChartedPoint.ts";
+import MouseTracker from "./MouseTracker.ts";
 import Settings from "./Settings.ts";
 
 export default class BiLineChart {
@@ -10,6 +11,8 @@ export default class BiLineChart {
     private secondLine: ChartedPoint[];
     public xAxis: Axis;
     public yAxis: Axis;
+    public lines0: Line[] = [];
+    public lines1: Line[] = [];
 
     constructor(
         propToChart: DataParam,
@@ -18,6 +21,8 @@ export default class BiLineChart {
         ctx: CanvasRenderingContext2D,
         unit: Unit,
         showGrid: boolean = false,
+        tooltipId: string = "m-tooltip",
+        secondTooltipId: string = "n-tooltip",
     ) {
         this.ctx = ctx;
         this.propToChart = propToChart;
@@ -116,6 +121,56 @@ export default class BiLineChart {
         secondLine.forEach((point) => point.calculatePos());
         this.firstLine = firstLine;
         this.secondLine = secondLine;
+        for (let i = 0; i < this.firstLine.length - 1; i++) {
+            const dx = this.firstLine[i + 1].x - this.firstLine[i].x;
+            const dy = this.firstLine[i + 1].y - this.firstLine[i].y;
+
+            this.lines0.push({
+                x1: this.firstLine[i].x,
+                x2: this.firstLine[i + 1].x,
+                startY: this.firstLine[i].y,
+                m: dy / dx,
+                minActualValue: this.firstLine[i].value,
+                mForActualValue:
+                    (this.firstLine[i + 1].value - this.firstLine[i].value) /
+                    dx,
+            });
+        }
+        for (let i = 0; i < this.secondLine.length - 1; i++) {
+            const dx = this.secondLine[i + 1].x - this.secondLine[i].x;
+            const dy = this.secondLine[i + 1].y - this.secondLine[i].y;
+
+            this.lines1.push({
+                x2: this.secondLine[i + 1].x,
+                x1: this.secondLine[i].x,
+                startY: this.secondLine[i].y,
+                m: dy / dx,
+                minActualValue: this.secondLine[i].value,
+                mForActualValue:
+                    (this.secondLine[i + 1].value - this.secondLine[i].value) /
+                    dx,
+            });
+        }
+
+        let tooltip = document.createElement("div") as HTMLDivElement;
+        tooltip.setAttribute("id", tooltipId);
+        tooltip.setAttribute("role", "tooltip");
+        tooltip.classList.add("popover");
+        document.getElementById("root")!.appendChild(tooltip);
+        const mouseTracker = new MouseTracker(
+            ctx.canvas,
+            tooltipId,
+            this.lines0,
+            this,
+        );
+        mouseTracker.init();
+        const mouseTracker1 = new MouseTracker(
+            ctx.canvas,
+            tooltipId,
+            this.lines1,
+            this,
+        );
+        mouseTracker1.init();
     }
     render() {
         this.ctx.clearRect(0, 0, this.ctx.canvas.width, this.ctx.canvas.height);
