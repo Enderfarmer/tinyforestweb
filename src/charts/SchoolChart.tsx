@@ -50,6 +50,7 @@ export default function SchoolChart() {
                 "s-tooltip",
             );
             chart.render();
+            console.log(schoolWeatherData);
         }
     }, [schoolWeatherData, selectedParam, showGrid]);
 

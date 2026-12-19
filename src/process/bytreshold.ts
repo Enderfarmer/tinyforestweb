@@ -25,7 +25,6 @@ export function bySimpleTreshold(
         } else {
             index = numbers.findIndex((n) => value < n);
         }
-        console.log(index);
         return colors[(colors.length + index) % colors.length];
     };
 }
@@ -53,9 +52,7 @@ export default function byTreshold(
     tresholds: SimpleTreshold | CenterEdgesTreshold,
     invert: boolean = false,
 ): (value: number) => Color {
-    console.log(tresholds);
     if ("simple" in tresholds) {
-        console.log("Using simple treshold");
         return bySimpleTreshold(tresholds as SimpleTreshold, invert);
     }
     return byCenterEdgesTreshold(tresholds as CenterEdgesTreshold);

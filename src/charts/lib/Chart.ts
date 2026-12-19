@@ -78,6 +78,7 @@ export default class Chart {
             unit,
             new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
             propToChart,
+            this.yAxis,
         );
         points.forEach((point) => point.calculatePos());
         this.points = points;

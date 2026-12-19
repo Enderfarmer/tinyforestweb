@@ -9,6 +9,7 @@ export default class Axis {
     public unit: Unit;
     public settings: Settings;
     public paramToChart: DataParam;
+    private verticalAxis?: Axis;
 
     constructor(
         minVal: number = 0,
@@ -17,6 +18,7 @@ export default class Axis {
         unit: Unit,
         settings: Settings = DefaultSettings,
         paramToChart: DataParam = "temperature",
+        verticalAxis?: Axis,
     ) {
         this.minValue = minVal;
         this.maxValue = maxVal;
@@ -24,6 +26,7 @@ export default class Axis {
         this.unit = unit;
         this.settings = settings;
         this.paramToChart = paramToChart;
+        if (verticalAxis) this.verticalAxis = verticalAxis;
     }
     writeWithZero(num: number) {
         return num >= 10 ? "" + num : "0" + num;
@@ -33,17 +36,18 @@ export default class Axis {
         ctx.lineWidth = 2;
         ctx.beginPath();
         // Move the cursor to the left bottom corner of the canvas
-        ctx.moveTo(
-            this.settings.scalingLineStart,
-            this.settings.usableCanvasHeight,
-        );
 
         if (this.horizontal) {
-            // Draw a horizontal line across the bottom of the canvas
-            ctx.lineTo(
-                this.settings.canvasWidth,
-                this.settings.usableCanvasHeight,
-            );
+            let axisY = this.settings.usableCanvasHeight;
+            if (this.verticalAxis && this.verticalAxis.minValue < 0) {
+                const range =
+                    this.verticalAxis.maxValue - this.verticalAxis.minValue;
+                const y = -this.verticalAxis.minValue;
+
+                axisY = axisY * ((range - y) / range);
+            }
+            ctx.moveTo(this.settings.scalingLineStart, axisY);
+            ctx.lineTo(this.settings.canvasWidth, axisY);
             const distBetweenInscriptions =
                 this.settings.usableCanvasWidth / this.settings.widthSteps;
             const timeScalingStepSize =
@@ -65,22 +69,12 @@ export default class Axis {
                     i * distBetweenInscriptions +
                     this.settings.scalingLineStart;
                 const date = new Date(this.minValue + i * timeScalingStepSize);
-                ctx.moveTo(
-                    width,
-                    this.settings.usableCanvasHeight -
-                        this.settings.scalingLineLength,
-                );
-                ctx.lineTo(
-                    width,
-                    this.settings.usableCanvasHeight +
-                        this.settings.scalingLineLength,
-                );
+                ctx.moveTo(width, axisY - this.settings.scalingLineLength);
+                ctx.lineTo(width, axisY + this.settings.scalingLineLength);
                 ctx.fillText(
                     `${hasDayDifference ? this.writeWithZero(date.getDate() + 1) + "." + this.writeWithZero(date.getMonth() + 1) : ""}${hasYearDifference ? "." + date.getFullYear() : ""}${hasDayDifference && !hasYearDifference ? ", " : ""}${!hasYearDifference ? this.writeWithZero(date.getHours()) + ":" : ""}${!hasYearDifference ? this.writeWithZero(date.getMinutes()) : ""} `,
                     width - this.settings.maxTextWidth / 2,
-                    this.settings.usableCanvasHeight +
-                        this.settings.textHeight +
-                        5,
+                    axisY + this.settings.textHeight + 5,
                     maxWidth,
                 );
                 ctx.stroke();
@@ -88,39 +82,30 @@ export default class Axis {
                 ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
                 const previousLineWidth = ctx.lineWidth;
                 ctx.lineWidth = 1;
-                ctx.moveTo(
-                    width,
-                    this.settings.usableCanvasHeight -
-                        this.settings.scalingLineLength,
-                );
+                ctx.moveTo(width, axisY - this.settings.scalingLineLength);
                 if (this.settings.showGrid) ctx.lineTo(width, 0);
                 ctx.stroke();
                 ctx.lineWidth = previousLineWidth;
                 ctx.strokeStyle = "black";
                 ctx.beginPath();
             }
-            ctx.moveTo(
-                this.settings.canvasWidth - 2,
-                this.settings.usableCanvasHeight,
-            );
+            ctx.moveTo(this.settings.canvasWidth - 2, axisY);
             ctx.lineTo(
                 this.settings.canvasWidth - this.settings.longArrowLength,
-                this.settings.usableCanvasHeight -
-                    this.settings.shortArrowLength,
+                axisY - this.settings.shortArrowLength,
             );
-            ctx.moveTo(
-                this.settings.canvasWidth - 2,
-                this.settings.usableCanvasHeight,
-            );
+            ctx.moveTo(this.settings.canvasWidth - 2, axisY);
             ctx.lineTo(
                 this.settings.canvasWidth - this.settings.longArrowLength,
-                this.settings.usableCanvasHeight +
-                    this.settings.shortArrowLength,
+                axisY + this.settings.shortArrowLength,
             );
         } else {
+            ctx.moveTo(
+                this.settings.scalingLineStart,
+                this.settings.usableCanvasHeight,
+            );
             const distBetweenInscriptions =
-                this.settings.usableCanvasHeight / this.settings.heightSteps -
-                1;
+                this.settings.usableCanvasHeight / this.settings.heightSteps;
             const scalingStepSize =
                 (this.maxValue - this.minValue) / this.settings.heightSteps;
             ctx.lineTo(this.settings.scalingLineStart, 0);

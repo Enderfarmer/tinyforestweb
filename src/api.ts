@@ -13,7 +13,7 @@ export const mock: AdvancedWeatherData = {
     windSpeed: 2,
     windDirection: "N",
     uvRadiation: 1,
-    temperature: 20,
+    temperature: -10,
     humidity: 50,
     co2: 2,
     PM2p5: 7.5,
@@ -34,7 +34,7 @@ export default async function fetchWeatherData(
             return new Promise(() => {
                 const data: AdvancedWeatherData = {
                     rain: Math.random() * 10,
-                    temperature: Math.random() * 30,
+                    temperature: Math.random() * -20,
                     co2: Math.random() * 1000,
                     PM2p5: Math.random() * 50,
                     PM5: Math.random() * 50,
@@ -56,7 +56,7 @@ export default async function fetchWeatherData(
     } catch {
         const data: AdvancedWeatherData = {
             rain: Math.random() * 10,
-            temperature: Math.random() * 30,
+            temperature: Math.random() * -20,
             co2: Math.random() * 1000,
             PM2p5: Math.random() * 50,
             PM5: Math.random() * 50,
@@ -110,7 +110,7 @@ export async function fetchWeatherDataForTime(
                     value = Math.random() * 10;
                     break;
                 case "temperature":
-                    value = Math.random() * 30;
+                    value = Math.random() * 30 - 20;
                     break;
                 case "co2":
                     value = Math.random() * 1000;
