@@ -3,7 +3,7 @@ import Chart from "./lib/Chart.ts";
 
 export default function ExampleChart() {
     const canvas = useRef<HTMLCanvasElement>(null);
-    function render(ctx: CanvasRenderingContext2D) {
+    function render(ctx: HTMLCanvasElement) {
         const chart: Chart = new Chart(
             "rain",
             [
@@ -37,12 +37,6 @@ export default function ExampleChart() {
         );
         chart.render();
     }
-    setInterval(
-        () =>
-            render(
-                canvas.current?.getContext("2d") as CanvasRenderingContext2D,
-            ),
-        1000,
-    );
+    setInterval(() => render(canvas.current!), 1000);
     return <canvas id="chart" ref={canvas} width={"1000px"} height={"500px"} />;
 }

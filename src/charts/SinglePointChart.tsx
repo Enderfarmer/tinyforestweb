@@ -33,7 +33,7 @@ export default function SinglePointChart({ point }: { point: WeatherPoint }) {
             const chart = new Chart(
                 selectedParam,
                 weatherData,
-                canvas.getContext("2d")!,
+                canvas,
                 getUnit(selectedParam)!,
                 showGrid,
                 "sp-tooltip",

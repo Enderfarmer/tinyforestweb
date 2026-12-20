@@ -15,12 +15,14 @@ export default class Chart {
     constructor(
         propToChart: DataParam,
         dataList: ParamTimeline,
-        ctx: CanvasRenderingContext2D,
+        canvas: HTMLCanvasElement,
         unit: Unit,
         showGrid: boolean = false,
         tooltipId: string = "m-tooltip",
     ) {
-        this.ctx = ctx;
+        this.ctx = Chart.setupHiDpiCanvas(canvas, 800, 400);
+        const { ctx, cssWidth, cssHeight } =
+            Chart.resizeCanvasToDisplaySize(canvas);
         let handledFirstEntry = false;
         let minYValue: number = 50;
         let maxYValue: number = 120;
@@ -53,7 +55,7 @@ export default class Chart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(ctx.canvas.height, ctx.canvas.width),
+                        new Settings(cssHeight, cssWidth),
                     ),
                 );
             } else {
@@ -68,7 +70,7 @@ export default class Chart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
+            new Settings(cssHeight, cssWidth, showGrid),
             propToChart,
         );
         this.xAxis = new Axis(
@@ -76,7 +78,7 @@ export default class Chart {
             maxTime,
             true,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
+            new Settings(cssHeight, cssWidth, showGrid),
             propToChart,
             this.yAxis,
         );
@@ -105,7 +107,7 @@ export default class Chart {
         tooltip.classList.add("popover");
         document.getElementById("root")!.appendChild(tooltip);
         this.mouseTracker = new MouseTracker(
-            ctx.canvas,
+            this.ctx.canvas,
             tooltipId,
             this.lines,
             this,
@@ -126,5 +128,41 @@ export default class Chart {
             }
         }
         this.ctx.stroke();
+    }
+    public static resizeCanvasToDisplaySize(canvas: HTMLCanvasElement) {
+        const rect = canvas.getBoundingClientRect();
+        const cssWidth = Math.max(1, Math.round(rect.width));
+        const cssHeight = Math.max(1, Math.round(rect.height));
+        const dpr = window.devicePixelRatio || 1;
+
+        const targetWidth = Math.round(cssWidth * dpr);
+        const targetHeight = Math.round(cssHeight * dpr);
+
+        if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+        }
+
+        const ctx = canvas.getContext("2d")!;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, cssWidth, cssHeight, dpr };
+    }
+    public static setupHiDpiCanvas(
+        canvas: HTMLCanvasElement,
+        cssWidth: number,
+        cssHeight: number,
+    ): CanvasRenderingContext2D {
+        const dpr = window.devicePixelRatio || 1;
+
+        canvas.style.width = `${cssWidth}px`;
+        canvas.style.height = `${cssHeight}px`;
+
+        canvas.width = Math.round(cssWidth * dpr);
+        canvas.height = Math.round(cssHeight * dpr);
+
+        const ctx = canvas.getContext("2d")!;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // resets prior transforms before scaling
+        console.log(Chart.resizeCanvasToDisplaySize(canvas));
+        return ctx;
     }
 }

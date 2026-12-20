@@ -43,7 +43,7 @@ export default function ComparisonChart({
                 selectedParam,
                 firstWeatherData,
                 secondWeatherData,
-                canvas.getContext("2d")!,
+                canvas,
                 getUnit(selectedParam)!,
                 showGrid,
             );

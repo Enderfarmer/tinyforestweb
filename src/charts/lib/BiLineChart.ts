@@ -1,5 +1,6 @@
 import { DataParam, Line, ParamTimeline, Unit } from "../../types.ts";
 import Axis from "./Axis.ts";
+import Chart from "./Chart.ts";
 import ChartedPoint from "./ChartedPoint.ts";
 import MouseTracker from "./MouseTracker.ts";
 import Settings from "./Settings.ts";
@@ -18,13 +19,15 @@ export default class BiLineChart {
         propToChart: DataParam,
         firstDataList: ParamTimeline,
         secondDataList: ParamTimeline,
-        ctx: CanvasRenderingContext2D,
+        canvas: HTMLCanvasElement,
         unit: Unit,
         showGrid: boolean = false,
         tooltipId: string = "m-tooltip",
         secondTooltipId: string = "n-tooltip",
     ) {
-        this.ctx = ctx;
+        this.ctx = Chart.setupHiDpiCanvas(canvas, 800, 400);
+        const { ctx, cssWidth, cssHeight } =
+            Chart.resizeCanvasToDisplaySize(canvas);
         this.propToChart = propToChart;
         let handledFirstEntry = false;
         let minYValue: number = 50;
@@ -59,7 +62,7 @@ export default class BiLineChart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(ctx.canvas.height, ctx.canvas.width),
+                        new Settings(cssHeight, cssWidth),
                     ),
                 );
             } else {
@@ -92,7 +95,7 @@ export default class BiLineChart {
                         entry?.value,
                         new Date(entry?.time),
                         this,
-                        new Settings(ctx.canvas.height, ctx.canvas.width),
+                        new Settings(cssHeight, cssWidth),
                     ),
                 );
             } else {
@@ -108,14 +111,14 @@ export default class BiLineChart {
             maxYValue,
             false,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
+            new Settings(cssHeight, cssWidth, showGrid),
         );
         this.xAxis = new Axis(
             minTime,
             maxTime,
             true,
             unit,
-            new Settings(ctx.canvas.height, ctx.canvas.width, showGrid),
+            new Settings(cssHeight, cssWidth, showGrid),
         );
         firstLine.forEach((point) => point.calculatePos());
         secondLine.forEach((point) => point.calculatePos());

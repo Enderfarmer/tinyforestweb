@@ -44,7 +44,7 @@ export default function SchoolChart() {
             const chart = new Chart(
                 selectedParam,
                 schoolWeatherData,
-                canvas.getContext("2d")!,
+                canvas,
                 getUnit(selectedParam)!,
                 showGrid,
                 "s-tooltip",
